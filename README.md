@@ -99,7 +99,7 @@ e.g. `sch_cake wnd_clamp=1 wnd_min_bytes=5792 wnd_hold_ms=200`.
 
 ## Build
 
-Push or run the `build` workflow manually. It downloads the exact 25.12.6 SDK (sha256-checked),
+The `build` workflow runs when a push changes the package or the build files, or manually. It downloads the exact 25.12.6 SDK (sha256-checked),
 builds only this package, checks vermagic against this README, and uploads
 `kmod-sched-cake-wnd-6.12.112-r1.apk` as the `kmod-sched-cake-wnd` artifact.
 

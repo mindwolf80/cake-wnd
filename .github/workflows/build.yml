@@ -2,6 +2,11 @@ name: build
 
 on:
   push:
+    paths:
+      - 'package/**'
+      - 'check-vermagic.sh'
+      - '.github/workflows/build.yml'
+      - '.github/lean-sdk.sh'
   workflow_dispatch:
 
 jobs:
@@ -32,7 +37,7 @@ jobs:
         run: |
           cp -r package/cake-wnd sdk/package/
           cd sdk
-          make defconfig
+          ../.github/lean-sdk.sh kmod-sched-cake-wnd
           make package/cake-wnd/compile V=s -j"$(nproc)"
 
       - name: Check vermagic against README
